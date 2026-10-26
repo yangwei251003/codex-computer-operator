@@ -1,0 +1,1 @@
+{"goal":"完成本地电脑操作员验收","constraints":["不提交表单","不发送真实外部数据"],"artifacts":["本地验收文档已保存并读回"],"next_action":"重新观察目标文档并核验，不恢复旧坐标","status":"verified"}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "notice": "Capability inventory, not permanent live readiness; verify current tool calls. No credentials or installation commands.",
+  "providers": [
+    {"id":"native-windows","capabilities":["window_discovery","window_screenshot","keyboard","mouse"],"source":"Codex installed openai-bundled computer-use plugin","observed_version":"26.908.40834","entry":"mcp__node_repl__js + @oai/sky","ownership":"preexisting-host-managed","verified":"desktop app: Chinese Notepad input, save, reopen on 2026-09-13","uia":"returned null in test; not verified"},
+    {"id":"native-browser","source":"Codex installed unified-computer-use","entry":"mcp__cua_repl","ownership":"preexisting-host-managed","verified":"connection failed: nodeRepl.fetch request failed; does not imply Windows failure"},
+    {"id":"playwright","source":"https://github.com/microsoft/playwright-mcp","entry":"mcp__playwright","ownership":"preexisting-user-config","configured_version":"latest (preexisting, not pinned by this installation)","verified":"local HTTP page Chinese input, preview and zero submits on 2026-09-13","limit":"Only independent test browser verified, not personal logged-in browser"},
+    {"id":"windows_control","source":"https://github.com/sbroenne/mcp-windows","observed_version":"1.3.24 from earlier setup","ownership":"preexisting-user-config","verified":"prior task only; not retested by operator installation"}
+  ],
+  "application_mapping": {"notepad":"native-windows","web":"available browser provider","feishu-office-design-cad":"task-specific connected API/plugin if available, otherwise evaluate GUI; not validated by this release"}
+}

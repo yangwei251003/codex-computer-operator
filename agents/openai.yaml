@@ -1,0 +1,6 @@
+interface:
+  display_name: "电脑操作员"
+  short_description: "自动检查并复用原生电脑与浏览器能力，完成软件操作、跨软件交接和结果核验"
+  default_prompt: "使用 $codex-computer-operator 检查现有能力，操作指定软件完成任务并验证结果。"
+policy:
+  allow_implicit_invocation: true
