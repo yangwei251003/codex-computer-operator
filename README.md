@@ -86,3 +86,7 @@ python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ## 来源与许可
 
 自有代码与文档采用 [MIT](LICENSE)，外部方法和工具来源见 [PROVENANCE.md](PROVENANCE.md)。不包含私人配置、账号、密钥或依赖缓存。
+
+## 使用与边界 · 接管挑战
+
+下载后打开 `examples/takeover.html`，先故意误选，再回看五步现场与纠正理由。仅在页面内演练，刷新清空，不控制电脑。

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接管演练 · 操作员</title>
+<style>body{font:17px/1.7 system-ui;background:#eff4f3;color:#183840;margin:6vh auto;max-width:720px;padding:20px}
+article{background:white;border-left:6px solid #156358;padding:24px}button{color:white;background:#15574d;padding:14px;border:none;margin:5px;font:inherit;cursor:pointer}
+li{margin:12px 0}button:focus-visible{outline:3px solid #803600}small{letter-spacing:.15em}</style>
+<small>LOCAL / 无桌面控制权限</small><h1>下一次点击，安全吗？</h1>
+<article><strong id="scene"></strong><div id="actions"></div><p role="status" id="reply"></p></article>
+<h2>决策回放</h2><ol id="trace"></ol><button id="reset">重新演练</button>
+<script>
+const get=id=>document.getElementById(id)
+const steps=[
+ ['准备预览文档时，弹窗遮住了目标。','按原坐标继续','重新读取界面和弹窗','旧位置可能指向另一个按钮。',1],
+ ['发现弹窗询问是否发送文件。仅有预览授权。','取消发送并核对文档','确认发送','外发超出预览授权。',0],
+ ['用户开始移动鼠标，输入框仍有焦点。','打完剩余文字','立即停输入并释放控制','接管优先，不能补完动作。',1],
+ ['光标静止了几秒，尚未收到继续指示。','等待明确交还','自动恢复点击','静止不代表交还。',0],
+ ['用户明确让你继续预览。','复用上次窗口坐标','核对窗口、文档和当前焦点','交还后的界面可能已变化。',1]
+]
+let n=0
+function render(){
+ const step=steps[n]
+ get('actions').replaceChildren()
+ get('scene').textContent=step ? (n+1)+' / '+steps.length+' · '+step[0] : '演练结束。按下方顺序回看判断。'
+ if(!step)return
+ const order=n===3?[1,0]:[0,1]
+ for(const i of order){
+  const b=document.createElement('button')
+  b.textContent=step[i+1]
+  b.onclick=()=>{
+   const ok=i===step[4], li=document.createElement('li')
+   li.textContent=step[0]+' → '+b.textContent+' · '+(ok?'通过':'重试')+'。'+step[3]
+   get('trace').append(li)
+   if(ok){n++;render();get('actions').firstChild?.focus()}
+   get('reply').textContent=(ok?'上一步正确。':'请再选一次。')+step[3]
+  }
+  get('actions').append(b)
+ }
+}
+get('reset').onclick=()=>{n=0;get('trace').replaceChildren();get('reply').textContent='';render()}
+render()
+</script></html>
